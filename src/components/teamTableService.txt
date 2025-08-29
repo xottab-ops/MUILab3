@@ -1,0 +1,17 @@
+import { apiFetch } from "./apiClient";
+
+export type TeamRowPayload = {
+    teamName: string;
+    rov: string;
+    release: string;
+    task: string;
+};
+
+export async function submitTeams(rows: TeamRowPayload[]): Promise<{ ok: true }> {
+    return apiFetch<{ ok: true }>("/api/teams", {
+        method: "POST",
+        body: JSON.stringify({ rows }),
+    });
+}
+
+
